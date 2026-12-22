@@ -1,0 +1,1055 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>多语言文案质检台 · 资产 69</title>
+<meta name="description" content="中文、英语、泰语、越南语、印尼语促销文案的格式、数字、条件与按钮检查；按 CLDR 现场计算格式；人工复核流程里，没有母语者确认就不能标“母语审核通过”。">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#top"><span class="stamp-ico" aria-hidden="true">入</span>多语言文案质检台</a>
+    <nav aria-label="页面导航"><a href="#tool">质检</a><a href="#fmt">格式对照</a><a href="#terms">术语表</a><a href="#review">复核流程</a><a href="#ui">界面检查</a><a href="#report">报告</a><a href="#verify">验证</a></nav>
+  </div>
+</header>
+<main id="top">
+<section class="wrap hero">
+  <div>
+    <p class="mrz">ASSET 69 &lt;&lt; ZH EN TH VI ID &lt;&lt; COPY QA</p>
+    <h1>这句话翻过去，<br>金额和条件还对吗？</h1>
+    <p class="lede">一则虚构的促销文案：活动时间、满减、领取条件、限制条款、领取按钮，五种语言并排。把译文贴进去，检查数字格式、货币位置、日期歧义、条件是否被弱化、按钮会不会太长。最后一步是人工复核：没有母语者确认，就不能盖“通过”的章。</p>
+    <p class="notice"><b>先看这条</b>需求来自用户 Grok 对话（来源：用户 Grok 对话，未独立核验）。对话里说生成了《资产69_多语言商业文案与质量检查库.md》和《资产69_术语表.csv》两个附件，但它们不在导出里，没法打开核对。本站的文案、术语和错误样本是我重新写的原创示例，只有按钮词“รับเลย / Nhận ngay / Klaim sekarang”取自对话。泰语、越南语、印尼语译文都<b>未经母语者确认</b>。</p>
+  </div>
+  <figure class="page-img">
+    <img src="media/hero-ai.svg" alt="摊开的护照签证页，上面盖着几枚不同颜色的出入境印章" width="1200" height="675">
+    <figcaption><span class="ai">AI 生成</span>示意图</figcaption>
+  </figure>
+</section>
+
+<section id="tool" class="wrap" aria-label="文案质检">
+  <h2 class="sec"><span class="stamp">检</span>文案质检 <small>格式按浏览器的 Intl（基于 CLDR）现场计算</small></h2>
+  <div class="tool">
+    <aside class="side">
+      <p class="lab">语言</p>
+      <div id="locs" class="stamps" role="radiogroup" aria-label="语言"></div>
+      <p class="lab">载入错误样本（构造，测试用）</p>
+      <select id="errSel" aria-label="错误样本"></select>
+      <div class="btns"><button id="loadErr" class="b" type="button">载入这条</button><button id="reset" class="b" type="button">恢复全部参考译文</button></div>
+      <p class="lab">导出</p>
+      <button id="csv" class="b" type="button">导出当前检查结果 CSV</button>
+      <p id="locNote" class="hint"></p>
+    </aside>
+    <div>
+      <div id="sum" class="sum" aria-live="polite"></div>
+      <div id="segs" class="segs"></div>
+    </div>
+  </div>
+</section>
+
+<section id="fmt" class="wrap">
+  <h2 class="sec"><span class="stamp">式</span>格式对照 <small>由本机 Intl 现场生成，不是手抄的表</small></h2>
+  <div class="paper scroll"><table class="tbl" id="fmtTbl"></table>
+  <p class="hint" id="fmtNote"></p></div>
+</section>
+
+<section id="terms" class="wrap">
+  <h2 class="sec"><span class="stamp">词</span>术语表 <small>条件词缺失会被判为“条件或限制被弱化”</small></h2>
+  <div class="paper scroll"><table class="tbl" id="termTbl"></table></div>
+</section>
+
+<section id="review" class="wrap">
+  <h2 class="sec"><span class="stamp">核</span>人工复核流程 <small>初译 → 格式校验 → 语义对照 → 母语审核 → 界面测试 → 记录</small></h2>
+  <div class="two">
+    <form id="rvForm" class="paper" onsubmit="return false">
+      <label class="row">语言 <select id="rvLoc"></select></label>
+      <label class="row">段落 <select id="rvSeg"></select></label>
+      <label class="tick"><input id="rvSem" type="checkbox"> 已逐句和中文原文对照语义</label>
+      <label class="row">审核人 <input id="rvWho" type="text" placeholder="姓名或代号"></label>
+      <label class="tick"><input id="rvNative" type="checkbox"> 审核人是该语言母语者</label>
+      <label class="row col">审核记录 <textarea id="rvEv" rows="2" placeholder="例如：核对了金额、日期和限制条款"></textarea></label>
+      <label class="tick"><input id="rvUi" type="checkbox"> 已在 320px 宽的界面里看过显示效果</label>
+      <div class="btns"><button id="rvSave" class="b b-hi" type="button">记录这一条</button><button id="rvCsv" class="b" type="button">导出复核记录 CSV</button></div>
+      <p class="hint">记录只存在这台设备的浏览器里。</p>
+    </form>
+    <div class="paper">
+      <ol id="steps" class="steps"></ol>
+      <p id="rvLabel" class="rvlabel" aria-live="polite"></p>
+      <table class="tbl" id="rvTbl"></table>
+    </div>
+  </div>
+</section>
+
+<section id="ui" class="wrap pair">
+  <figure class="page-img">
+    <img src="media/sketch-ai.svg" alt="桌面上几张不同语言的卡片和一支红笔" width="1200" height="675" loading="lazy">
+    <figcaption><span class="ai">AI 生成</span>示意图</figcaption>
+  </figure>
+  <div class="paper">
+    <h3>界面显示检查</h3>
+    <p class="lab">按钮预览（按 320px 宽手机估算）</p>
+    <div id="btnPrev" class="btnprev"></div>
+    <ul class="checks">
+      <li><b>文本膨胀</b>：越南语、印尼语通常比中文长，按钮和固定栏要留余量（推断，需在真机上量）。</li>
+      <li><b>泰语换行</b>：泰语词之间没有空格，浏览器不一定能在正确位置断行，要检查有没有把词拆开。</li>
+      <li><b>越南语声调</b>：带声调的字母上下都有符号，行高太小会裁掉。</li>
+      <li><b>点击区域</b>：按钮高度至少 44px（建议值）。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="repos" class="wrap">
+  <h2 class="sec"><span class="stamp">库</span>17 个仓库评分卡 <small>分数为推断；最新提交与许可证于 2026-12-17 读取</small></h2>
+  <div class="figs"><figure><img src="media/repos/01.svg" alt="unicode-org/cldr-json 评分卡" loading="lazy" width="600" height="340"><figcaption>#1 unicode-org/cldr-json · 源码或文档可见</figcaption></figure><figure><img src="media/repos/02.svg" alt="unicode-org/cldr 评分卡" loading="lazy" width="600" height="340"><figcaption>#2 unicode-org/cldr · 源码或文档可见</figcaption></figure><figure><img src="media/repos/03.svg" alt="python-babel/babel 评分卡" loading="lazy" width="600" height="340"><figcaption>#3 python-babel/babel · 实测通过（与 Intl 有差异）</figcaption></figure><figure><img src="media/repos/04.svg" alt="translate/translate 评分卡" loading="lazy" width="600" height="340"><figcaption>#4 translate/translate · 实测受限</figcaption></figure><figure><img src="media/repos/05.svg" alt="formatjs/formatjs 评分卡" loading="lazy" width="600" height="340"><figcaption>#5 formatjs/formatjs · 源码或文档可见</figcaption></figure><figure><img src="media/repos/06.svg" alt="i18next/i18next 评分卡" loading="lazy" width="600" height="340"><figcaption>#6 i18next/i18next · 源码或文档可见</figcaption></figure><figure><img src="media/repos/07.svg" alt="WeblateOrg/weblate 评分卡" loading="lazy" width="600" height="340"><figcaption>#7 WeblateOrg/weblate · 源码或文档可见</figcaption></figure><figure><img src="media/repos/08.svg" alt="mozilla/pontoon 评分卡" loading="lazy" width="600" height="340"><figcaption>#8 mozilla/pontoon · 源码或文档可见</figcaption></figure><figure><img src="media/repos/09.svg" alt="projectfluent/fluent.js 评分卡" loading="lazy" width="600" height="340"><figcaption>#9 projectfluent/fluent.js · 源码或文档可见</figcaption></figure><figure><img src="media/repos/10.svg" alt="PyThaiNLP/pythainlp 评分卡" loading="lazy" width="600" height="340"><figcaption>#10 PyThaiNLP/pythainlp · 实测受限</figcaption></figure><figure><img src="media/repos/11.svg" alt="languagetool-org/languagetool 评分卡" loading="lazy" width="600" height="340"><figcaption>#11 languagetool-org/languagetool · 源码或文档可见</figcaption></figure><figure><img src="media/repos/12.svg" alt="messageformat/messageformat 评分卡" loading="lazy" width="600" height="340"><figcaption>#12 messageformat/messageformat · 源码或文档可见</figcaption></figure><figure><img src="media/repos/13.svg" alt="globalizejs/globalize 评分卡" loading="lazy" width="600" height="340"><figcaption>#13 globalizejs/globalize · 源码或文档可见</figcaption></figure><figure><img src="media/repos/14.svg" alt="vale-cli/vale 评分卡" loading="lazy" width="600" height="340"><figcaption>#14 vale-cli/vale · 源码或文档可见</figcaption></figure><figure><img src="media/repos/15.svg" alt="unicode-org/icu4x 评分卡" loading="lazy" width="600" height="340"><figcaption>#15 unicode-org/icu4x · 源码或文档可见</figcaption></figure><figure><img src="media/repos/16.svg" alt="undertheseanlp/underthesea 评分卡" loading="lazy" width="600" height="340"><figcaption>#16 undertheseanlp/underthesea · 源码或文档可见</figcaption></figure><figure><img src="media/repos/17.svg" alt="har07/PySastrawi 评分卡" loading="lazy" width="600" height="340"><figcaption>#17 har07/PySastrawi · 源码或文档可见</figcaption></figure></div>
+</section>
+
+<section id="report" class="wrap doc">
+<p>在线页面：<a href="https://wulinjun007.github.io/chat-39-multilingual-copy-qa/">https://wulinjun007.github.io/chat-39-multilingual-copy-qa/</a><br>仓库：<a href="https://github.com/wulinjun007/chat-39-multilingual-copy-qa">https://github.com/wulinjun007/chat-39-multilingual-copy-qa</a><br>来源对话：用户 Grok 对话「多语言商业文案资源与质量检查库」（导出于 /workspace/grok_chats/39.md）</p>
+<blockquote>
+<p><strong>数据来源说明</strong>：需求来自这段 Grok 对话（来源：用户 Grok 对话，未独立核验）。对话说生成了《资产69_多语言商业文案与质量检查库.md》（8.8 KB）和《资产69_术语表.csv》（1.8 KB）两个附件，但附件内容不在导出里，无法打开核对。本站的促销文案、术语表和 12 条错误样本是我重新写的原创示例；只有按钮词“รับเลย / Nhận ngay / Klaim sekarang”取自对话。泰语、越南语、印尼语译文都是参考示例，<strong>未经目标语言母语者确认</strong>，和对话自己的声明一致。格式由浏览器 / Node 自带的 Intl 现场计算，Intl 的数据来自 Unicode CLDR。价格、长度阈值标「建议值」，判断标「推断」。时间均为上海时间。</p>
+</blockquote>
+<h2>01 需求重写</h2>
+<h3>专家 4 问</h3>
+<table>
+<thead>
+<tr>
+<th>问题</th>
+<th>回答</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>谁会用这个库？</td>
+<td>做海外活动页、优惠券、领取按钮的运营和前端，尤其是要同时上中文、英语、泰语、越南语、印尼语的团队（推断）。</td>
+</tr>
+<tr>
+<td>最容易出错的是什么？</td>
+<td>金额和日期的格式（分隔符、货币符号位置、佛历）、条件被漏掉或弱化（“每人限领 1 次”“仅限新用户”）、按钮太长。对话把重点放在时间、数字、金额、活动规则、领取条件、限制条款和按钮操作，本站照此设计。</td>
+</tr>
+<tr>
+<td>“质量检查”能自动到哪一步？</td>
+<td>格式、数字、占位符、条件词是否出现，可以自动查；语义是否准确、语气是否自然，只能人工，而且要母语者。</td>
+</tr>
+<tr>
+<td>怎么保证不乱标“通过”？</td>
+<td>按用户要求：无法确认的翻译不得标记为母语审核通过。本站把“母语审核通过”设成必须同时满足：格式无错误、已做语义对照、填写审核人、勾选“我是该语言母语者”、写审核记录、做过界面测试。</td>
+</tr>
+</tbody></table>
+<h3>重写后的需求（①–⑤）</h3>
+<p>① 目标：给五种语言的商业文案一套可检查的格式标准、术语表、错误样本、人工复核流程和界面显示检查标准。<br>② 范围：一则虚构促销文案的 5 个段落（活动时间、满减、领取条件、限制条款、按钮）× 5 种语言；12 条构造的错误样本；7 条术语。<br>③ 交付物：网页「多语言文案质检台」、本报告、Babel / PyThaiNLP / pofilter 试跑脚本。<br>④ 验收：12 条错误样本都被预期规则抓到；25 条参考译文没有 error 级误报；没有母语审核就不能出现“母语审核通过”；页面 HTTP 200。<br>⑤ 约束：不使用未经许可的语料；不把机器检查结果说成母语审核；泰 / 越 / 印尼译文标“未经母语者确认”。</p>
+<h3>和 HMI 主线的关系</h3>
+<p>中等相关。座舱出海同样要做多语言界面：按钮长度、文本膨胀、泰语断行、越南语声调行高，都是 HMI 本地化的常见问题（推断）。本站的“界面显示检查”部分可以作为 HMI 多语言走查清单的参考，但内容是促销文案，不直接放进作品集。</p>
+<h2>02 年薪分层 AI 思维（全部为推断）</h2>
+<table>
+<thead>
+<tr>
+<th>层级</th>
+<th>怎么用 AI 做这件事</th>
+<th>评估闭环</th>
+<th>对抗检查</th>
+<th>目标函数</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>30–80w</td>
+<td>让 AI 翻译并整理术语表（就是这段对话）</td>
+<td>人眼扫一遍</td>
+<td>没有</td>
+<td>交付文件数</td>
+</tr>
+<tr>
+<td>100–300w</td>
+<td>格式规则自动检查 + 错误样本回归 + 复核流程（本站）</td>
+<td>错误样本召回率、参考译文误报率</td>
+<td>故意放入金额改错、条件漏掉、意思反转的样本</td>
+<td>漏检率</td>
+</tr>
+<tr>
+<td>500w–千万</td>
+<td>多语言内容质检平台：术语库、格式规则、母语审核流转、界面截图检查</td>
+<td>上线后的投诉与返工</td>
+<td>审核记录可追溯；防止把机器结果当母语审核</td>
+<td>返工率</td>
+</tr>
+<tr>
+<td>上亿</td>
+<td>全球化产品的语言质量基础设施</td>
+<td>各市场转化与合规</td>
+<td>法律条款必须人工签字</td>
+<td>上市速度 × 合规</td>
+</tr>
+</tbody></table>
+<p>注：层级只是思维方式对照，不代表做这件事能挣到对应收入。</p>
+<h2>03 GitHub 仓库核验</h2>
+<p>核验时间 2026-12-17 18:46 上海时间；通过 GitHub 连接器逐个读取仓库信息与最新提交。许可证为 NOASSERTION 的表示 GitHub 没能自动识别，需看 LICENSE 原文；为空的标“未标注（待核验）”。分数是我按本方向需要打的，属于推断。</p>
+<p>权重：适配 40 / 协同 30 / 追踪恢复 20 / 维护许可 10。</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>仓库</th>
+<th>★</th>
+<th>许可证</th>
+<th>最新提交（上海时间）</th>
+<th>适配/协同/追踪/维护</th>
+<th>总分</th>
+<th>标注</th>
+<th>用途</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td><a href="https://github.com/unicode-org/cldr-json">unicode-org/cldr-json</a></td>
+<td>730</td>
+<td>NOASSERTION</td>
+<td>7d2b9cb · 2026-10-27 01:43</td>
+<td>38 / 27 / 16 / 6</td>
+<td><strong>87</strong></td>
+<td>源码或文档可见</td>
+<td>CLDR 的 JSON 版：数字、货币、日期格式数据</td>
+<td>格式标准的源头；本站用浏览器 Intl（同源 CLDR 数据）</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="https://github.com/unicode-org/cldr">unicode-org/cldr</a></td>
+<td>1184</td>
+<td>NOASSERTION</td>
+<td>4a097b0 · 2026-12-16 05:43</td>
+<td>37 / 26 / 16 / 6</td>
+<td><strong>85</strong></td>
+<td>源码或文档可见</td>
+<td>CLDR 主仓库（XML）</td>
+<td>与 cldr-json 同源，体积大</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="https://github.com/python-babel/babel">python-babel/babel</a></td>
+<td>1474</td>
+<td>BSD-3-Clause</td>
+<td>1ab5412 · 2026-12-15 20:35</td>
+<td>34 / 25 / 15 / 8</td>
+<td><strong>82</strong></td>
+<td>实测通过（与 Intl 有差异）</td>
+<td>Python 里按 CLDR 格式化数字、货币、日期</td>
+<td>t1：25 项里 19 项与 Intl 一致；泰语年份用公历、越南语时间在后、Rp 后无空格</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="https://github.com/translate/translate">translate/translate</a></td>
+<td>992</td>
+<td>GPL-3.0</td>
+<td>f5e68b7 · 2026-12-17 18:44</td>
+<td>30 / 24 / 17 / 8</td>
+<td><strong>79</strong></td>
+<td>实测受限</td>
+<td>pofilter：PO/XLIFF 译文质量检查</td>
+<td>t3：12 条错误样本标出 11 条，但 20 条参考译文也有 14 条被标；numbers 检查不认本地化后的金额和佛历</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="https://github.com/formatjs/formatjs">formatjs/formatjs</a></td>
+<td>14769</td>
+<td>未标注（待核验）</td>
+<td>ad60dad · 2026-12-17 16:20</td>
+<td>33 / 26 / 14 / 5</td>
+<td><strong>78</strong></td>
+<td>源码或文档可见</td>
+<td>JS 国际化：Intl 的 polyfill 与消息格式</td>
+<td>许可证字段为空，待核验</td>
+</tr>
+<tr>
+<td>6</td>
+<td><a href="https://github.com/i18next/i18next">i18next/i18next</a></td>
+<td>8673</td>
+<td>MIT</td>
+<td>cd57779 · 2026-12-15 23:28</td>
+<td>28 / 27 / 14 / 9</td>
+<td><strong>78</strong></td>
+<td>源码或文档可见</td>
+<td>前端多语言框架，管理各语言文案</td>
+<td>适合接入质检结果，本身不查格式</td>
+</tr>
+<tr>
+<td>7</td>
+<td><a href="https://github.com/WeblateOrg/weblate">WeblateOrg/weblate</a></td>
+<td>6211</td>
+<td>GPL-3.0</td>
+<td>fb8994e · 2026-12-17 17:04</td>
+<td>26 / 28 / 16 / 8</td>
+<td><strong>78</strong></td>
+<td>源码或文档可见</td>
+<td>带版本控制的在线翻译平台</td>
+<td>适合承接人工复核流程</td>
+</tr>
+<tr>
+<td>8</td>
+<td><a href="https://github.com/mozilla/pontoon">mozilla/pontoon</a></td>
+<td>1684</td>
+<td>BSD-3-Clause</td>
+<td>531474f · 2026-12-17 17:12</td>
+<td>24 / 27 / 15 / 8</td>
+<td><strong>74</strong></td>
+<td>源码或文档可见</td>
+<td>Mozilla 的在线本地化平台</td>
+<td>同上</td>
+</tr>
+<tr>
+<td>9</td>
+<td><a href="https://github.com/projectfluent/fluent.js">projectfluent/fluent.js</a></td>
+<td>1012</td>
+<td>Apache-2.0</td>
+<td>9a925d2 · 2026-01-10 18:08</td>
+<td>27 / 24 / 12 / 8</td>
+<td><strong>71</strong></td>
+<td>源码或文档可见</td>
+<td>Mozilla 的本地化语法，支持复数与格式</td>
+<td>最新提交 2026-01</td>
+</tr>
+<tr>
+<td>10</td>
+<td><a href="https://github.com/PyThaiNLP/pythainlp">PyThaiNLP/pythainlp</a></td>
+<td>1180</td>
+<td>Apache-2.0</td>
+<td>3e68688 · 2026-12-16 20:19</td>
+<td>30 / 20 / 12 / 8</td>
+<td><strong>70</strong></td>
+<td>实测受限</td>
+<td>泰语分词、词典</td>
+<td>t2：借助术语表找出 2/3 个词间空格；“ซื้อ ครบ”漏掉，因为术语写作“ซื้อครบ … ลด …”</td>
+</tr>
+<tr>
+<td>11</td>
+<td><a href="https://github.com/languagetool-org/languagetool">languagetool-org/languagetool</a></td>
+<td>15374</td>
+<td>LGPL-2.1</td>
+<td>df87074 · 2026-12-17 17:35</td>
+<td>26 / 22 / 12 / 8</td>
+<td><strong>68</strong></td>
+<td>源码或文档可见</td>
+<td>语法与风格检查，支持 25+ 语言</td>
+<td>需要 Java；本次未试跑</td>
+</tr>
+<tr>
+<td>12</td>
+<td><a href="https://github.com/messageformat/messageformat">messageformat/messageformat</a></td>
+<td>1778</td>
+<td>MIT</td>
+<td>54caa72 · 2026-11-09 17:21</td>
+<td>25 / 22 / 11 / 8</td>
+<td><strong>66</strong></td>
+<td>源码或文档可见</td>
+<td>ICU MessageFormat 实现</td>
+<td>占位符与复数</td>
+</tr>
+<tr>
+<td>13</td>
+<td><a href="https://github.com/globalizejs/globalize">globalizejs/globalize</a></td>
+<td>4836</td>
+<td>MIT</td>
+<td>4259f15 · 2026-11-17 22:35</td>
+<td>27 / 20 / 11 / 8</td>
+<td><strong>66</strong></td>
+<td>源码或文档可见</td>
+<td>基于 CLDR 的 JS 格式化</td>
+<td>较老但稳定</td>
+</tr>
+<tr>
+<td>14</td>
+<td><a href="https://github.com/vale-cli/vale">vale-cli/vale</a></td>
+<td>6541</td>
+<td>MIT</td>
+<td>2e7c753 · 2026-12-17 07:05</td>
+<td>24 / 20 / 12 / 9</td>
+<td><strong>65</strong></td>
+<td>源码或文档可见</td>
+<td>可配置规则的文风检查</td>
+<td>规则面向英文为主</td>
+</tr>
+<tr>
+<td>15</td>
+<td><a href="https://github.com/unicode-org/icu4x">unicode-org/icu4x</a></td>
+<td>1889</td>
+<td>NOASSERTION</td>
+<td>d7c72eb · 2026-12-17 17:41</td>
+<td>28 / 18 / 12 / 6</td>
+<td><strong>64</strong></td>
+<td>源码或文档可见</td>
+<td>Rust 实现的 Unicode/CLDR 格式化</td>
+<td>适合端侧；本次未试跑</td>
+</tr>
+<tr>
+<td>16</td>
+<td><a href="https://github.com/undertheseanlp/underthesea">undertheseanlp/underthesea</a></td>
+<td>1831</td>
+<td>Apache-2.0</td>
+<td>f2ef9bf · 2026-11-27 07:11</td>
+<td>20 / 14 / 9 / 8</td>
+<td><strong>51</strong></td>
+<td>源码或文档可见</td>
+<td>越南语 NLP</td>
+<td>可做越南语分词，本次未试跑</td>
+</tr>
+<tr>
+<td>17</td>
+<td><a href="https://github.com/har07/PySastrawi">har07/PySastrawi</a></td>
+<td>364</td>
+<td>MIT</td>
+<td>01b85e9 · 2026-05-21 16:21</td>
+<td>16 / 12 / 7 / 7</td>
+<td><strong>42</strong></td>
+<td>源码或文档可见</td>
+<td>印尼语词干提取</td>
+<td>与格式质检关系弱</td>
+</tr>
+</tbody></table>
+<p>每仓一张图：media/repos/01.svg – 17.svg。三分支图：media/branches.svg。</p>
+<p><img src="media/branches.svg" alt="三分支图"></p>
+<h3>Top3 试跑</h3>
+<p>按分数排名，前两名是 unicode-org/cldr-json（87）和 unicode-org/cldr（85），它们是格式数据本身，不是可以直接运行的检查工具。所以实际试跑的是排名第 3 的 Babel（82）、第 4 的 Translate Toolkit（79）和第 5 的 PyThaiNLP（74）。三个都在本机跑过，结果在 trials/t*_result.json。</p>
+<table>
+<thead>
+<tr>
+<th>试跑</th>
+<th>仓库</th>
+<th>做了什么</th>
+<th>结果</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>t1</td>
+<td>python-babel/babel 2.19.0</td>
+<td>用 Babel 按 CLDR 格式化五语的数字、门槛金额、减免金额、开始和结束时间，共 25 项，和本站引擎（Node 的 Intl）逐项比对</td>
+<td>19 项一致。6 项不同：泰语日期 Babel 用公历 2026、Intl 用佛历 2569，Babel 还在时间后加“น.”；越南语 Intl 把时间放在日期前（10:00 20 thg 12），Babel 放在后面；印尼盾 Babel 写成“Rp150.000”，Intl 写成“Rp 150.000”，中间多个空格。分隔符五语全部一致</td>
+<td>实测通过（与 Intl 有差异）</td>
+</tr>
+<tr>
+<td>t2</td>
+<td>PyThaiNLP/pythainlp 5.4.1</td>
+<td>检查泰语词中间被插了空格。样本 10 条：5 条参考译文、2 条泰语错误样本、3 条构造样本</td>
+<td>第一版只用词典判断（空格两侧各自不是词、拼起来是词），漏 2 个，还把碎片当成命中。改成借助术语表后：找出 2/3，误报 0。漏掉的是构造样本“ซื้อ ครบ”，因为术语表里写的是“ซื้อครบ … ลด …”</td>
+<td>实测受限</td>
+</tr>
+<tr>
+<td>t3</td>
+<td>translate/translate 3.21.4（pofilter）</td>
+<td>把 12 条错误样本和 20 条参考译文写成 PO，跑默认的全部检查</td>
+<td>12 条错误样本里 11 条被标出，只有泰语空格 E03 没标；但 20 条参考译文里也有 14 条被标。原因：numbers 检查要求数字原样一致，本地化后的金额（¥100 → $15）和佛历年份都会被当成错误；endpunc、sentencecount、brackets 也会因为中外文标点习惯不同而报警。大小写类提示几乎每条都有，统计时已排除</td>
+<td>实测受限</td>
+</tr>
+</tbody></table>
+<p>复制运行：</p>
+<pre><code class="language-bash">python3 -m venv venv &amp;&amp; venv/bin/pip install babel pythainlp translate-toolkit
+cd trials
+../venv/bin/python t1_babel.py
+../venv/bin/python t2_pythainlp.py
+../venv/bin/python t3_pofilter.py
+</code></pre>
+<p>结论：通用的译文检查工具（pofilter）适合查占位符、标签这类“原样保留”的东西；金额、日期一旦按当地格式改写，它就会大量误报。商业文案要按目标语言的格式规则单独判断，再由母语者看语义。另外，Babel 和 Intl 都基于 CLDR，但默认选项不同（佛历、时间顺序、符号后的空格），上线前要定一个口径。</p>
+<h3>最值得移植的机制</h3>
+<p><strong>CLDR 的“格式数据与文案分离”</strong>：数字、货币、日期的写法不写死在文案里，而是按语言从 CLDR 取规则，运行时格式化。这样同一句“满 {min} 减 {off}”，在越南语里自动变成“300.000 ₫”，在印尼语里变成“Rp 150.000”。本站的参考译文就是这样生成的，格式对照表也是现场算出来的，不是手抄。</p>
+<h2>04 第一性原理</h2>
+<table>
+<thead>
+<tr>
+<th>问题</th>
+<th>回答</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1 商业文案翻译最怕什么？</td>
+<td>金额、时间、条件错了，造成用户误解或纠纷。</td>
+</tr>
+<tr>
+<td>2 为什么格式也会错？</td>
+<td>不同语言的分隔符、符号位置、纪年不同；直接复制数字就会错。</td>
+</tr>
+<tr>
+<td>3 机器能判断语义吗？</td>
+<td>不能可靠判断。只能检查关键词是否出现、数字是否对得上。</td>
+</tr>
+<tr>
+<td>4 条件为什么会被弱化？</td>
+<td>译者觉得啰嗦就删掉，或者把否定写反（E12）。</td>
+</tr>
+<tr>
+<td>5 谁能确认翻译？</td>
+<td>目标语言母语者，并且留下审核记录。</td>
+</tr>
+<tr>
+<td>6 界面上还有什么问题？</td>
+<td>文本变长、泰语断行、越南语声调被裁、按钮点击区域太小。</td>
+</tr>
+<tr>
+<td>7 最小可验证单元？</td>
+<td>一段文案 + 一种语言 + 一次检查 + 一条复核记录。</td>
+</tr>
+</tbody></table>
+<p><strong>结论行动</strong>：先把这 5 段文案的泰语、越南语、印尼语版本分别找一位母语者逐条看，在复核流程里留下审核人和记录。在那之前，页面和导出都保持“未经母语者确认”。然后再扩充到真实业务文案。</p>
+<h2>05 建站说明</h2>
+<ul>
+<li>视觉风格：<strong>护照签证页·出入境印章</strong>。浅灰绿防伪底纹纸、细线团花纹，印章红 / 墨绿 / 棕的圆章和方章，微微旋转；顶部用机读区风格的等宽字。已登记在 STYLES_CLAIMED.md，没有紫蓝渐变。</li>
+<li>交互工具：<strong>多语言文案质检台</strong>（index.html#tool），包括：<ul>
+<li>五种语言切换，五段文案逐段检查，可载入 12 条错误样本，可导出 CSV</li>
+<li>格式对照表（Intl 现场生成）、术语表</li>
+<li>人工复核流程：六步进度，只有全部满足才显示“母语审核通过”，记录存在本机</li>
+<li>按钮预览：五种语言加一条过长的错误样本</li>
+</ul>
+</li>
+<li>图片：护照签证页、桌面卡片 2 张，均为 AI 生成，已在页面标注。</li>
+<li>部署：main 与 gh-pages 两个分支，Pages 只从 gh-pages 提供，含 .nojekyll。</li>
+</ul>
+<h3>交付物：格式对照（Intl 现场计算）与错误样本</h3>
+<table>
+<thead>
+<tr>
+<th>语言</th>
+<th>1,234,567.5</th>
+<th>门槛金额</th>
+<th>开始时间</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>中文</td>
+<td>1,234,567.5</td>
+<td>¥100.00</td>
+<td>2026年12月20日 10:00</td>
+</tr>
+<tr>
+<td>英语</td>
+<td>1,234,567.5</td>
+<td>$15.00</td>
+<td>Dec 20, 2026, 10:00</td>
+</tr>
+<tr>
+<td>泰语</td>
+<td>1,234,567.5</td>
+<td>฿500.00</td>
+<td>20 ธ.ค. 2569 10:00</td>
+</tr>
+<tr>
+<td>越南语</td>
+<td>1.234.567,5</td>
+<td>300.000 ₫</td>
+<td>10:00 20 thg 12, 2026</td>
+</tr>
+<tr>
+<td>印尼语</td>
+<td>1.234.567,5</td>
+<td>Rp 150.000</td>
+<td>20 Des 2026, 10.00</td>
+</tr>
+</tbody></table>
+<p>错误样本（构造，测试用）：</p>
+<table>
+<thead>
+<tr>
+<th>编号</th>
+<th>语言</th>
+<th>段落</th>
+<th>文本</th>
+<th>预期规则</th>
+<th>实际报出</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>E01</td>
+<td>越南语</td>
+<td>满 … 减 …</td>
+<td>Mua từ 300,000₫ giảm 60,000₫</td>
+<td>NUM_SEP</td>
+<td>NUM_SEP、NUM_MISMATCH</td>
+<td>越南语千位分隔应为“.”</td>
+</tr>
+<tr>
+<td>E02</td>
+<td>印尼语</td>
+<td>满 … 减 …</td>
+<td>Belanja min. 150.000 Rp, potongan 30.000 Rp</td>
+<td>CUR_POS</td>
+<td>CUR_POS</td>
+<td>Rp 应在数字前</td>
+</tr>
+<tr>
+<td>E03</td>
+<td>泰语</td>
+<td>立即领取</td>
+<td>รับ เลย</td>
+<td>TH_SPACE</td>
+<td>TH_SPACE</td>
+<td>泰语词间不加空格</td>
+</tr>
+<tr>
+<td>E04</td>
+<td>英语</td>
+<td>活动时间：… 至 …（当地时间）</td>
+<td>Promotion period: 12/20/2026 10:00 to 03/04/2027 23:59 (local time)</td>
+<td>DATE_AMBIG</td>
+<td>NUM_MISMATCH、DATE_AMBIG</td>
+<td>03/04 可读成 3 月 4 日或 4 月 3 日；且日期本身也错了</td>
+</tr>
+<tr>
+<td>E05</td>
+<td>英语</td>
+<td>满 … 减 …</td>
+<td>Spend $1,000, get $3 off</td>
+<td>NUM_MISMATCH</td>
+<td>NUM_MISMATCH</td>
+<td>门槛从 15 变成 1000</td>
+</tr>
+<tr>
+<td>E06</td>
+<td>英语</td>
+<td>每人限领 … 次，仅限新用户</td>
+<td>New users only.</td>
+<td>COND_MISSING</td>
+<td>NUM_MISMATCH、COND_MISSING</td>
+<td>漏了“每人限领 1 次”</td>
+</tr>
+<tr>
+<td>E07</td>
+<td>越南语</td>
+<td>立即领取</td>
+<td>Nhấn vào đây để nhận phiếu giảm giá ngay bây giờ</td>
+<td>BTN_LONG</td>
+<td>BTN_LONG</td>
+<td>按钮太长，手机上放不下</td>
+</tr>
+<tr>
+<td>E08</td>
+<td>印尼语</td>
+<td>满 … 减 …</td>
+<td>Belanja min. Rp 150,000, potongan Rp 30,000</td>
+<td>NUM_SEP</td>
+<td>NUM_SEP、NUM_MISMATCH</td>
+<td>印尼语千位分隔应为“.”</td>
+</tr>
+<tr>
+<td>E09</td>
+<td>英语</td>
+<td>活动时间：… 至 …（当地时间）</td>
+<td>Promotion period: Dec 20, 2026 10:00 to Dec 31, 2026 11:59</td>
+<td>NUM_MISMATCH</td>
+<td>NUM_MISMATCH、TZ_MISSING</td>
+<td>23:59 被写成 11:59，且缺 local time</td>
+</tr>
+<tr>
+<td>E10</td>
+<td>泰语</td>
+<td>活动时间：… 至 …（当地时间）</td>
+<td>ระยะเวลากิจกรรม: 20/12/2569 10:00 ถึง 31/12/2026 23:59 (เวลาท้องถิ่น)</td>
+<td>TH_YEAR</td>
+<td>TH_YEAR</td>
+<td>同一句里佛历 2569 和公历 2026 混用</td>
+</tr>
+<tr>
+<td>E11</td>
+<td>越南语</td>
+<td>每人限领 … 次，仅限新用户</td>
+<td>Chỉ dành cho người dùng mới.</td>
+<td>COND_MISSING</td>
+<td>NUM_MISMATCH、COND_MISSING</td>
+<td>漏了次数限制</td>
+</tr>
+<tr>
+<td>E12</td>
+<td>英语</td>
+<td>不可与其他优惠同时使用</td>
+<td>Can be combined with other offers.</td>
+<td>COND_MISSING</td>
+<td>COND_MISSING</td>
+<td>意思反了：不可叠加变成可叠加</td>
+</tr>
+</tbody></table>
+<h3>交付物：对话里的格式说法与本站核对</h3>
+<table>
+<thead>
+<tr>
+<th>对话说法（来源：用户 Grok 对话，未独立核验）</th>
+<th>本站核对（Intl / Babel）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>越南语 / 印尼语用 . 作千位分隔、, 作小数</td>
+<td>一致：1.234.567,5</td>
+</tr>
+<tr>
+<td>VND 符号后置</td>
+<td>一致：300.000 ₫</td>
+</tr>
+<tr>
+<td>IDR 用 Rp 前置</td>
+<td>一致；但 Babel 写“Rp150.000”，Intl 写“Rp 150.000”，空格不同</td>
+</tr>
+<tr>
+<td>泰语日期</td>
+<td>Intl 默认佛历 2569，Babel 默认公历 2026，需要定口径</td>
+</tr>
+</tbody></table>
+<h2>06 100× 分析（只分析，不改代码）</h2>
+<table>
+<thead>
+<tr>
+<th>放大 100 倍的是什么</th>
+<th>会先坏掉什么</th>
+<th>应对（分析）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>文案从 5 段到 500 段</td>
+<td>逐段人工看不过来</td>
+<td>按规则批量检查，人工只看提醒项</td>
+</tr>
+<tr>
+<td>语言从 5 种到 30 种</td>
+<td>分隔符、货币位置规则不全</td>
+<td>全部从 CLDR 读取，不手写</td>
+</tr>
+<tr>
+<td>错误样本从 12 条到 1200 条</td>
+<td>规则之间互相干扰</td>
+<td>每条样本标注预期规则，做回归</td>
+</tr>
+<tr>
+<td>复核人从 1 人到多人</td>
+<td>谁审的、审了什么说不清</td>
+<td>审核记录带人和时间</td>
+</tr>
+<tr>
+<td>接入真实活动</td>
+<td>金额随活动变化</td>
+<td>用占位符，格式化放在运行时</td>
+</tr>
+<tr>
+<td>多端显示</td>
+<td>按钮在小屏放不下</td>
+<td>界面截图检查纳入流程</td>
+</tr>
+</tbody></table>
+<h2>07 20 个风险（对照 HMI 主线）</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>风险</th>
+<th>对 HMI 主线影响</th>
+<th>处置</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>占用转岗准备时间</td>
+<td>高</td>
+<td>每周上限 1 小时（建议值）</td>
+</tr>
+<tr>
+<td>2</td>
+<td>译文被当成母语审核过</td>
+<td>高</td>
+<td>状态标签全程显示“未经母语者确认”</td>
+</tr>
+<tr>
+<td>3</td>
+<td>自己勾选“母语者”</td>
+<td>中</td>
+<td>页面只能记录声明，不能验证身份</td>
+</tr>
+<tr>
+<td>4</td>
+<td>金额格式错导致误解</td>
+<td>高</td>
+<td>分隔符、货币位置自动检查</td>
+</tr>
+<tr>
+<td>5</td>
+<td>条件被漏掉</td>
+<td>高</td>
+<td>条件词缺失判为错误</td>
+</tr>
+<tr>
+<td>6</td>
+<td>意思反转查不出</td>
+<td>中</td>
+<td>E12 能查出缺少否定词；更复杂的反转要人工</td>
+</tr>
+<tr>
+<td>7</td>
+<td>佛历与公历混用</td>
+<td>中</td>
+<td>泰语年份检查</td>
+</tr>
+<tr>
+<td>8</td>
+<td>日期歧义</td>
+<td>低</td>
+<td>提醒，建议写月份名</td>
+</tr>
+<tr>
+<td>9</td>
+<td>按钮过长</td>
+<td>中</td>
+<td>宽度估算，阈值 16（建议值）</td>
+</tr>
+<tr>
+<td>10</td>
+<td>对话附件无法核对</td>
+<td>低</td>
+<td>页面说明，重新写示例</td>
+</tr>
+<tr>
+<td>11</td>
+<td>术语表不全</td>
+<td>中</td>
+<td>先覆盖条件和按钮</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Babel 与 Intl 差异</td>
+<td>低</td>
+<td>试跑记录差异</td>
+</tr>
+<tr>
+<td>13</td>
+<td>pofilter 误报多</td>
+<td>低</td>
+<td>不直接用作结论</td>
+</tr>
+<tr>
+<td>14</td>
+<td>许可证不清</td>
+<td>低</td>
+<td>NOASSERTION 与空值标注</td>
+</tr>
+<tr>
+<td>15</td>
+<td>字体缺泰文或越南文</td>
+<td>中</td>
+<td>依赖系统字体</td>
+</tr>
+<tr>
+<td>16</td>
+<td>本地记录丢失</td>
+<td>低</td>
+<td>可导出 CSV</td>
+</tr>
+<tr>
+<td>17</td>
+<td>与 HMI 作品集关联弱</td>
+<td>低</td>
+<td>只借鉴多语言走查方法</td>
+</tr>
+<tr>
+<td>18</td>
+<td>错误样本被当成真实案例</td>
+<td>低</td>
+<td>标注“构造，测试用”</td>
+</tr>
+<tr>
+<td>19</td>
+<td>金额是示例值</td>
+<td>低</td>
+<td>标注建议值，不是汇率换算</td>
+</tr>
+<tr>
+<td>20</td>
+<td>维护成本</td>
+<td>低</td>
+<td>纯前端</td>
+</tr>
+</tbody></table>
+<h2>08 20 个心智模型 + 额外模型</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>模型</th>
+<th>用法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>第一性原理</td>
+<td>先保证金额、时间、条件不错</td>
+</tr>
+<tr>
+<td>2</td>
+<td>数据与表现分离</td>
+<td>格式规则来自 CLDR</td>
+</tr>
+<tr>
+<td>3</td>
+<td>精确率 / 召回率</td>
+<td>错误样本看召回，参考译文看误报</td>
+</tr>
+<tr>
+<td>4</td>
+<td>回归测试</td>
+<td>12 条错误样本每次都跑</td>
+</tr>
+<tr>
+<td>5</td>
+<td>人机分工</td>
+<td>机器查格式，人查语义</td>
+</tr>
+<tr>
+<td>6</td>
+<td>最小权限</td>
+<td>没有母语审核就不能标通过</td>
+</tr>
+<tr>
+<td>7</td>
+<td>可追溯</td>
+<td>审核记录带人和时间</td>
+</tr>
+<tr>
+<td>8</td>
+<td>古德哈特定律</td>
+<td>只看“通过数”会诱使人乱标</td>
+</tr>
+<tr>
+<td>9</td>
+<td>默认安全</td>
+<td>默认状态是“待母语确认”</td>
+</tr>
+<tr>
+<td>10</td>
+<td>边界条件</td>
+<td>佛历、时间顺序、空格</td>
+</tr>
+<tr>
+<td>11</td>
+<td>冗余</td>
+<td>Babel 与 Intl 互相核对</td>
+</tr>
+<tr>
+<td>12</td>
+<td>局部化</td>
+<td>金额按当地货币写，不是换算</td>
+</tr>
+<tr>
+<td>13</td>
+<td>反例驱动</td>
+<td>先写错误样本再写规则</td>
+</tr>
+<tr>
+<td>14</td>
+<td>信息不对称</td>
+<td>中文作者看不出泰语错误</td>
+</tr>
+<tr>
+<td>15</td>
+<td>文本膨胀</td>
+<td>译文变长影响界面</td>
+</tr>
+<tr>
+<td>16</td>
+<td>预先验尸</td>
+<td>先想“金额错了会怎样”</td>
+</tr>
+<tr>
+<td>17</td>
+<td>奥卡姆剃刀</td>
+<td>条件词缺失用关键词检查就够</td>
+</tr>
+<tr>
+<td>18</td>
+<td>信任阶梯</td>
+<td>机器检查 → 人工对照 → 母语审核</td>
+</tr>
+<tr>
+<td>19</td>
+<td>可重复</td>
+<td>格式表每次现场计算</td>
+</tr>
+<tr>
+<td>20</td>
+<td>标注诚实</td>
+<td>参考示例就是参考示例</td>
+</tr>
+<tr>
+<td>额外</td>
+<td>口径统一</td>
+<td>同一项目只用一种格式化库的默认值</td>
+</tr>
+<tr>
+<td>额外</td>
+<td>错误样本标注预期</td>
+<td>每条样本写明应由哪条规则抓到</td>
+</tr>
+</tbody></table>
+<h2>09 五轮去 AI 味</h2>
+<p>详见 iterations/ROUND_LOG.md。</p>
+<ul>
+<li><strong>R1 质检区整块是空的</strong>：第一次能看到页面时，语言按钮、五段文案都没有出现，也没有报错。原因是写模板时“&lt;/script&gt;”被转成了“&lt;/script&gt;”，三个脚本没有执行。</li>
+<li><strong>R2 “通过”印章压在文字上</strong>：每段下面的检查结果前有一个小印章“通过”，但左边只留了 26px，印章盖住了后面“格式、数字……”的前两个字。</li>
+<li><strong>R3 手机上整页被表格撑宽</strong>：390px 宽的手机上页面宽 457px，可以左右拖动。原因是“格式对照”表有 6 列，外面没有横向滚动容器；术语表虽然有容器，但外层没有设 min-width:0。</li>
+<li><strong>R4 “恢复参考译文”只恢复当前语言</strong>：交互测试里，载入泰语错误样本 E03 后切到别的语言再回来，之前的错误还在；按钮叫“恢复参考译文”，但只清掉当前语言的修改，看起来像没生效。</li>
+<li><strong>R5 泰语空格检查第一版误判</strong>：PyThaiNLP 试跑第一版只用词典判断，把“รับ เลย”漏掉（รับ 和 เลย 各自都是词），还把“ท ล”这种碎片当成命中。</li>
+</ul>
+<p><a id="verify"></a></p>
+<h2>10 验证（#verify）</h2>
+<p>更新于 2026-12-22 17:44 上海时间。本节只放验证结果，命令都可复制重跑。</p>
+<table>
+<thead>
+<tr>
+<th>项</th>
+<th>结果</th>
+<th>命令 / 证据</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>引擎单测</td>
+<td>21 / 21 通过</td>
+<td>node tests/*.test.cjs → tests/unit_result.json</td>
+</tr>
+<tr>
+<td>交互测试（本地）</td>
+<td>26 / 26 通过</td>
+<td>node tests/ui.cjs <a href="http://localhost:PORT/">http://localhost:PORT/</a> → tests/ui_result.json</td>
+</tr>
+<tr>
+<td>交互测试（线上）</td>
+<td>部署后补</td>
+<td>node tests/ui.cjs <a href="https://wulinjun007.github.io/chat-39-multilingual-copy-qa/">https://wulinjun007.github.io/chat-39-multilingual-copy-qa/</a></td>
+</tr>
+<tr>
+<td>试跑 t1（Babel 2.19.0）</td>
+<td>实测通过（有差异，见 diff）</td>
+<td>trials/t1_result.json</td>
+</tr>
+<tr>
+<td>试跑 t2（PyThaiNLP 5.4.1）</td>
+<td>实测受限</td>
+<td>trials/t2_result.json</td>
+</tr>
+<tr>
+<td>试跑 t3（translate-toolkit (pofilter) 3.21.4）</td>
+<td>实测受限</td>
+<td>trials/t3_result.json</td>
+</tr>
+<tr>
+<td>部署</td>
+<td>部署后补</td>
+<td>GitHub 连接器 pushFiles（整批一次提交，未逐文件上传）</td>
+</tr>
+</tbody></table>
+<h3>curl HEAD</h3>
+<pre><code>（部署后补）
+</code></pre>
+<h3>说明</h3>
+<ul>
+<li>插图为二进制 JPEG，连接器只能推送文本，所以把压缩后的图以 data URI 包进 media/hero-ai.svg、media/sketch-ai.svg（仍是同一张 AI 生成图）；原图与截图保留在本地 /workspace/chat-sites/39-multilingual-copy-qa/，没有上传。</li>
+<li>GitHub 读取（仓库核验）走连接器，无法直接套 shell 的 flock，改为同一单元内串行、每次间隔 ≥1.1 秒；推送期间由后台进程持有 /tmp/sidebiz-github.lock 与 /tmp/sidebiz-push.lock，浏览器测试套 /tmp/sidebiz-browser.lock。</li>
+<li>trials/node_modules 未推送；重跑请先 npm i。</li>
+</ul>
+
+</section>
+</main>
+<footer class="wrap foot"><p>文案全部虚构。泰语、越南语、印尼语未经母语者确认。代码 MIT。更新于 2026-12-22 17:44 上海时间。</p></footer>
+<script src="data/copy.js"></script>
+<script src="lib/qa.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+// node tests/qa.test.cjs  引擎单测
+const fs = require('fs'), path = require('path');
+const C = require('../data/copy.js'), Q = require('../lib/qa.js');
+const out = []; let pass = 0;
+const ok = (c, n) => { out.push((c ? 'PASS ' : 'FAIL ') + n); if (c) pass++; };
+const rules = (loc, seg, txt) => Q.check(C, loc, seg, txt).map(x => x.rule);
+ok(C.locales.length === 5, '五种语言');
+ok(C.errors.length === 12, '12 条错误样本');
+const miss = C.errors.filter(e => rules(e.loc, e.seg, e.text).indexOf(e.expect) < 0);
+ok(miss.length === 0, '12 条错误样本都被预期规则抓到' + (miss.length ? '，漏：' + miss.map(e => e.id) : ''));
+let fp = [];
+for (const l of C.locales) for (const s of C.segs) { const t = l.id === 'zh-CN' ? Q.fill(C, l.id, s.id, s.zh) : Q.fill(C, l.id, s.id, C.ref[l.id][s.id]); const r = Q.check(C, l.id, s.id, t).filter(x => x.lv === 'error'); if (r.length) fp.push(l.id + '/' + s.id + ':' + r.map(x => x.rule)); }
+ok(fp.length === 0, '25 条参考译文没有 error 级误报' + (fp.length ? '：' + fp.join(' ') : ''));
+ok(Q.fmtMoney('vi-VN', 'VND', 300000).indexOf('300.000') === 0 && /₫$/.test(Q.fmtMoney('vi-VN', 'VND', 300000).trim()), '越南盾：点作千位、₫ 后置');
+ok(/^Rp/.test(Q.fmtMoney('id-ID', 'IDR', 150000)) && Q.fmtMoney('id-ID', 'IDR', 150000).indexOf('150.000') > 0, '印尼盾：Rp 前置、点作千位');
+ok(Q.fmtDate('th-TH', C.campaign.start).indexOf('2569') > -1, '泰语日期用佛历 2569');
+ok(Q.fmtMoney('zh-CN', 'CNY', 100) === '¥100.00', '人民币 ¥100.00');
+ok(rules('vi-VN', 'rule', '').indexOf('EMPTY') > -1, '空译文提示');
+ok(rules('th-TH', 'time', 'ระยะเวลากิจกรรม: 20 ธ.ค. 2569 10:00 ถึง 31 ธ.ค. 2569 23:59 (เวลาท้องถิ่น)').indexOf('NUM_MISMATCH') < 0, '佛历 2569 按 −543 换算后与 2026 对得上');
+ok(rules('en-US', 'time', 'Promotion period: 2026-12-20 10:00 to 2026-12-31 23:59 (local time)').indexOf('DATE_AMBIG') < 0, 'ISO 日期不算歧义');
+ok(rules('th-TH', 'limit', 'จำกัด 1 ครั้งต่อคน เฉพาะผู้ใช้ใหม่').indexOf('TH_SPACE') < 0, '泰语短语间正常空格不报错');
+ok(rules('en-US', 'rule', 'Spend {min}, get {off} off').indexOf('PH_MISSING') < 0, '合法占位符不报错');
+ok(rules('en-US', 'rule', 'Spend {amount}, get {off} off').indexOf('PH_MISSING') > -1, '非法占位符报错');
+ok(Q.width('立即领取') === 8 && Q.width('Claim now') === 9, '宽度：汉字算 2，英文算 1');
+let s = Q.reviewStatus({}); ok(s.label === '待母语确认' && !s.canPass, '没有任何记录 → 待母语确认');
+s = Q.reviewStatus({ text: 'x', errors: 0, semantic: true, uiChecked: true }); ok(!s.canPass && s.label === '待母语确认', '缺母语审核 → 不能标通过');
+s = Q.reviewStatus({ text: 'x', errors: 0, semantic: true, uiChecked: true, reviewer: 'A', isNative: false, evidence: '已核对' }); ok(!s.canPass, '审核人不是母语者 → 不能标通过');
+s = Q.reviewStatus({ text: 'x', errors: 0, semantic: true, uiChecked: true, reviewer: 'A', isNative: true, evidence: '' }); ok(!s.canPass, '没有审核记录 → 不能标通过');
+s = Q.reviewStatus({ text: 'x', errors: 1, semantic: true, uiChecked: true, reviewer: 'A', isNative: true, evidence: '逐条核对完毕' }); ok(!s.canPass, '还有格式错误 → 不能标通过');
+s = Q.reviewStatus({ text: 'x', errors: 0, semantic: true, uiChecked: true, reviewer: 'A', isNative: true, evidence: '逐条核对完毕' }); ok(s.canPass && s.label === '母语审核通过' && s.done.indexOf('记录') > -1, '全部满足 → 母语审核通过');
+const res = { pass, total: out.length, out, at: new Date().toISOString() };
+fs.writeFileSync(path.join(__dirname, 'unit_result.json'), JSON.stringify(res, null, 1));
+console.log(pass + '/' + out.length); out.filter(x => x.startsWith('FAIL')).forEach(x => console.log(x));

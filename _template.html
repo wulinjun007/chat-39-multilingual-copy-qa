@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>多语言文案质检台 · 资产 69</title>
+<meta name="description" content="中文、英语、泰语、越南语、印尼语促销文案的格式、数字、条件与按钮检查；按 CLDR 现场计算格式；人工复核流程里，没有母语者确认就不能标“母语审核通过”。">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#top"><span class="stamp-ico" aria-hidden="true">入</span>多语言文案质检台</a>
+    <nav aria-label="页面导航"><a href="#tool">质检</a><a href="#fmt">格式对照</a><a href="#terms">术语表</a><a href="#review">复核流程</a><a href="#ui">界面检查</a><a href="#report">报告</a><a href="#verify">验证</a></nav>
+  </div>
+</header>
+<main id="top">
+<section class="wrap hero">
+  <div>
+    <p class="mrz">ASSET 69 &lt;&lt; ZH EN TH VI ID &lt;&lt; COPY QA</p>
+    <h1>这句话翻过去，<br>金额和条件还对吗？</h1>
+    <p class="lede">一则虚构的促销文案：活动时间、满减、领取条件、限制条款、领取按钮，五种语言并排。把译文贴进去，检查数字格式、货币位置、日期歧义、条件是否被弱化、按钮会不会太长。最后一步是人工复核：没有母语者确认，就不能盖“通过”的章。</p>
+    <p class="notice"><b>先看这条</b>需求来自用户 Grok 对话（来源：用户 Grok 对话，未独立核验）。对话里说生成了《资产69_多语言商业文案与质量检查库.md》和《资产69_术语表.csv》两个附件，但它们不在导出里，没法打开核对。本站的文案、术语和错误样本是我重新写的原创示例，只有按钮词“รับเลย / Nhận ngay / Klaim sekarang”取自对话。泰语、越南语、印尼语译文都<b>未经母语者确认</b>。</p>
+  </div>
+  <figure class="page-img">
+    <img src="media/hero-ai.svg" alt="摊开的护照签证页，上面盖着几枚不同颜色的出入境印章" width="1200" height="675">
+    <figcaption><span class="ai">AI 生成</span>示意图</figcaption>
+  </figure>
+</section>
+
+<section id="tool" class="wrap" aria-label="文案质检">
+  <h2 class="sec"><span class="stamp">检</span>文案质检 <small>格式按浏览器的 Intl（基于 CLDR）现场计算</small></h2>
+  <div class="tool">
+    <aside class="side">
+      <p class="lab">语言</p>
+      <div id="locs" class="stamps" role="radiogroup" aria-label="语言"></div>
+      <p class="lab">载入错误样本（构造，测试用）</p>
+      <select id="errSel" aria-label="错误样本"></select>
+      <div class="btns"><button id="loadErr" class="b" type="button">载入这条</button><button id="reset" class="b" type="button">恢复全部参考译文</button></div>
+      <p class="lab">导出</p>
+      <button id="csv" class="b" type="button">导出当前检查结果 CSV</button>
+      <p id="locNote" class="hint"></p>
+    </aside>
+    <div>
+      <div id="sum" class="sum" aria-live="polite"></div>
+      <div id="segs" class="segs"></div>
+    </div>
+  </div>
+</section>
+
+<section id="fmt" class="wrap">
+  <h2 class="sec"><span class="stamp">式</span>格式对照 <small>由本机 Intl 现场生成，不是手抄的表</small></h2>
+  <div class="paper scroll"><table class="tbl" id="fmtTbl"></table>
+  <p class="hint" id="fmtNote"></p></div>
+</section>
+
+<section id="terms" class="wrap">
+  <h2 class="sec"><span class="stamp">词</span>术语表 <small>条件词缺失会被判为“条件或限制被弱化”</small></h2>
+  <div class="paper scroll"><table class="tbl" id="termTbl"></table></div>
+</section>
+
+<section id="review" class="wrap">
+  <h2 class="sec"><span class="stamp">核</span>人工复核流程 <small>初译 → 格式校验 → 语义对照 → 母语审核 → 界面测试 → 记录</small></h2>
+  <div class="two">
+    <form id="rvForm" class="paper" onsubmit="return false">
+      <label class="row">语言 <select id="rvLoc"></select></label>
+      <label class="row">段落 <select id="rvSeg"></select></label>
+      <label class="tick"><input id="rvSem" type="checkbox"> 已逐句和中文原文对照语义</label>
+      <label class="row">审核人 <input id="rvWho" type="text" placeholder="姓名或代号"></label>
+      <label class="tick"><input id="rvNative" type="checkbox"> 审核人是该语言母语者</label>
+      <label class="row col">审核记录 <textarea id="rvEv" rows="2" placeholder="例如：核对了金额、日期和限制条款"></textarea></label>
+      <label class="tick"><input id="rvUi" type="checkbox"> 已在 320px 宽的界面里看过显示效果</label>
+      <div class="btns"><button id="rvSave" class="b b-hi" type="button">记录这一条</button><button id="rvCsv" class="b" type="button">导出复核记录 CSV</button></div>
+      <p class="hint">记录只存在这台设备的浏览器里。</p>
+    </form>
+    <div class="paper">
+      <ol id="steps" class="steps"></ol>
+      <p id="rvLabel" class="rvlabel" aria-live="polite"></p>
+      <table class="tbl" id="rvTbl"></table>
+    </div>
+  </div>
+</section>
+
+<section id="ui" class="wrap pair">
+  <figure class="page-img">
+    <img src="media/sketch-ai.svg" alt="桌面上几张不同语言的卡片和一支红笔" width="1200" height="675" loading="lazy">
+    <figcaption><span class="ai">AI 生成</span>示意图</figcaption>
+  </figure>
+  <div class="paper">
+    <h3>界面显示检查</h3>
+    <p class="lab">按钮预览（按 320px 宽手机估算）</p>
+    <div id="btnPrev" class="btnprev"></div>
+    <ul class="checks">
+      <li><b>文本膨胀</b>：越南语、印尼语通常比中文长，按钮和固定栏要留余量（推断，需在真机上量）。</li>
+      <li><b>泰语换行</b>：泰语词之间没有空格，浏览器不一定能在正确位置断行，要检查有没有把词拆开。</li>
+      <li><b>越南语声调</b>：带声调的字母上下都有符号，行高太小会裁掉。</li>
+      <li><b>点击区域</b>：按钮高度至少 44px（建议值）。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="repos" class="wrap">
+  <h2 class="sec"><span class="stamp">库</span>{{NREPO}} 个仓库评分卡 <small>分数为推断；最新提交与许可证于 2026-12-17 读取</small></h2>
+  <div class="figs">{{REPO_FIGS}}</div>
+</section>
+
+<section id="report" class="wrap doc">
+{{DOC}}
+</section>
+</main>
+<footer class="wrap foot"><p>文案全部虚构。泰语、越南语、印尼语未经母语者确认。代码 MIT。更新于 {{DATE}} 上海时间。</p></footer>
+<script src="data/copy.js"></script>
+<script src="lib/qa.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

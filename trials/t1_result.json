@@ -1,0 +1,79 @@
+{
+ "tool": "Babel 2.19.0",
+ "items": 25,
+ "same": 19,
+ "diff": [
+  {
+   "loc": "th-TH",
+   "field": "start",
+   "babel": "20 ธ.ค. 2026 10:00 น.",
+   "intl": "20 ธ.ค. 2569 10:00",
+   "same": false
+  },
+  {
+   "loc": "th-TH",
+   "field": "end",
+   "babel": "31 ธ.ค. 2026 23:59 น.",
+   "intl": "31 ธ.ค. 2569 23:59",
+   "same": false
+  },
+  {
+   "loc": "vi-VN",
+   "field": "start",
+   "babel": "20 thg 12 2026 10:00",
+   "intl": "10:00 20 thg 12 2026",
+   "same": false
+  },
+  {
+   "loc": "vi-VN",
+   "field": "end",
+   "babel": "31 thg 12 2026 23:59",
+   "intl": "23:59 31 thg 12 2026",
+   "same": false
+  },
+  {
+   "loc": "id-ID",
+   "field": "min",
+   "babel": "Rp150.000",
+   "intl": "Rp 150.000",
+   "same": false
+  },
+  {
+   "loc": "id-ID",
+   "field": "off",
+   "babel": "Rp30.000",
+   "intl": "Rp 30.000",
+   "same": false
+  }
+ ],
+ "symbols": [
+  {
+   "loc": "zh-CN",
+   "group": ",",
+   "decimal": "."
+  },
+  {
+   "loc": "en-US",
+   "group": ",",
+   "decimal": "."
+  },
+  {
+   "loc": "th-TH",
+   "group": ",",
+   "decimal": "."
+  },
+  {
+   "loc": "vi-VN",
+   "group": ".",
+   "decimal": ","
+  },
+  {
+   "loc": "id-ID",
+   "group": ".",
+   "decimal": ","
+  }
+ ],
+ "ms": 95,
+ "status": "实测通过（有差异，见 diff）",
+ "pass": true
+}

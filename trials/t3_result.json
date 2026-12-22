@@ -1,0 +1,413 @@
+{
+ "tool": "translate-toolkit (pofilter) 3.21.4",
+ "errors": 12,
+ "errorsFlagged": 11,
+ "refs": 20,
+ "refsFlagged": 14,
+ "rows": [
+  {
+   "id": "REF-en-US-time",
+   "loc": "en-US",
+   "expect": null,
+   "flagged": [
+    "brackets",
+    "numbers",
+    "simplecaps",
+    "startcaps"
+   ],
+   "flaggedNoCaps": [
+    "brackets",
+    "numbers"
+   ]
+  },
+  {
+   "id": "REF-en-US-rule",
+   "loc": "en-US",
+   "expect": null,
+   "flagged": [
+    "numbers",
+    "simplecaps",
+    "startcaps"
+   ],
+   "flaggedNoCaps": [
+    "numbers"
+   ]
+  },
+  {
+   "id": "REF-en-US-limit",
+   "loc": "en-US",
+   "expect": null,
+   "flagged": [
+    "endpunc",
+    "sentencecount",
+    "simplecaps",
+    "startcaps"
+   ],
+   "flaggedNoCaps": [
+    "endpunc",
+    "sentencecount"
+   ]
+  },
+  {
+   "id": "REF-en-US-exclude",
+   "loc": "en-US",
+   "expect": null,
+   "flagged": [
+    "endpunc",
+    "simplecaps",
+    "startcaps"
+   ],
+   "flaggedNoCaps": [
+    "endpunc"
+   ]
+  },
+  {
+   "id": "REF-en-US-button",
+   "loc": "en-US",
+   "expect": null,
+   "flagged": [
+    "simplecaps",
+    "startcaps"
+   ],
+   "flaggedNoCaps": []
+  },
+  {
+   "id": "REF-th-TH-time",
+   "loc": "th-TH",
+   "expect": null,
+   "flagged": [
+    "brackets",
+    "numbers"
+   ],
+   "flaggedNoCaps": [
+    "brackets",
+    "numbers"
+   ]
+  },
+  {
+   "id": "REF-th-TH-rule",
+   "loc": "th-TH",
+   "expect": null,
+   "flagged": [
+    "numbers"
+   ],
+   "flaggedNoCaps": [
+    "numbers"
+   ]
+  },
+  {
+   "id": "REF-th-TH-limit",
+   "loc": "th-TH",
+   "expect": null,
+   "flagged": [],
+   "flaggedNoCaps": []
+  },
+  {
+   "id": "REF-th-TH-exclude",
+   "loc": "th-TH",
+   "expect": null,
+   "flagged": [],
+   "flaggedNoCaps": []
+  },
+  {
+   "id": "REF-th-TH-button",
+   "loc": "th-TH",
+   "expect": null,
+   "flagged": [],
+   "flaggedNoCaps": []
+  },
+  {
+   "id": "REF-vi-VN-time",
+   "loc": "vi-VN",
+   "expect": null,
+   "flagged": [
+    "brackets",
+    "simplecaps",
+    "startcaps"
+   ],
+   "flaggedNoCaps": [
+    "brackets"
+   ]
+  },
+  {
+   "id": "REF-vi-VN-rule",
+   "loc": "vi-VN",
+   "expect": null,
+   "flagged": [
+    "numbers",
+    "simplecaps",
+    "startcaps"
+   ],
+   "flaggedNoCaps": [
+    "numbers"
+   ]
+  },
+  {
+   "id": "REF-vi-VN-limit",
+   "loc": "vi-VN",
+   "expect": null,
+   "flagged": [
+    "endpunc",
+    "sentencecount",
+    "simplecaps",
+    "startcaps"
+   ],
+   "flaggedNoCaps": [
+    "endpunc",
+    "sentencecount"
+   ]
+  },
+  {
+   "id": "REF-vi-VN-exclude",
+   "loc": "vi-VN",
+   "expect": null,
+   "flagged": [
+    "endpunc",
+    "simplecaps",
+    "startcaps"
+   ],
+   "flaggedNoCaps": [
+    "endpunc"
+   ]
+  },
+  {
+   "id": "REF-vi-VN-button",
+   "loc": "vi-VN",
+   "expect": null,
+   "flagged": [
+    "simplecaps",
+    "startcaps"
+   ],
+   "flaggedNoCaps": []
+  },
+  {
+   "id": "REF-id-ID-time",
+   "loc": "id-ID",
+   "expect": null,
+   "flagged": [
+    "brackets",
+    "numbers",
+    "simplecaps",
+    "startcaps"
+   ],
+   "flaggedNoCaps": [
+    "brackets",
+    "numbers"
+   ]
+  },
+  {
+   "id": "REF-id-ID-rule",
+   "loc": "id-ID",
+   "expect": null,
+   "flagged": [
+    "numbers",
+    "sentencecount",
+    "simplecaps",
+    "startcaps"
+   ],
+   "flaggedNoCaps": [
+    "numbers",
+    "sentencecount"
+   ]
+  },
+  {
+   "id": "REF-id-ID-limit",
+   "loc": "id-ID",
+   "expect": null,
+   "flagged": [
+    "endpunc",
+    "sentencecount",
+    "simplecaps",
+    "startcaps"
+   ],
+   "flaggedNoCaps": [
+    "endpunc",
+    "sentencecount"
+   ]
+  },
+  {
+   "id": "REF-id-ID-exclude",
+   "loc": "id-ID",
+   "expect": null,
+   "flagged": [
+    "endpunc",
+    "simplecaps",
+    "startcaps"
+   ],
+   "flaggedNoCaps": [
+    "endpunc"
+   ]
+  },
+  {
+   "id": "REF-id-ID-button",
+   "loc": "id-ID",
+   "expect": null,
+   "flagged": [
+    "simplecaps",
+    "startcaps"
+   ],
+   "flaggedNoCaps": []
+  },
+  {
+   "id": "E01",
+   "loc": "vi-VN",
+   "expect": "NUM_SEP",
+   "flagged": [
+    "numbers",
+    "simplecaps",
+    "startcaps"
+   ],
+   "flaggedNoCaps": [
+    "numbers"
+   ]
+  },
+  {
+   "id": "E02",
+   "loc": "id-ID",
+   "expect": "CUR_POS",
+   "flagged": [
+    "numbers",
+    "simplecaps",
+    "startcaps"
+   ],
+   "flaggedNoCaps": [
+    "numbers"
+   ]
+  },
+  {
+   "id": "E03",
+   "loc": "th-TH",
+   "expect": "TH_SPACE",
+   "flagged": [],
+   "flaggedNoCaps": []
+  },
+  {
+   "id": "E04",
+   "loc": "en-US",
+   "expect": "DATE_AMBIG",
+   "flagged": [
+    "brackets",
+    "numbers",
+    "simplecaps",
+    "startcaps"
+   ],
+   "flaggedNoCaps": [
+    "brackets",
+    "numbers"
+   ]
+  },
+  {
+   "id": "E05",
+   "loc": "en-US",
+   "expect": "NUM_MISMATCH",
+   "flagged": [
+    "numbers",
+    "simplecaps",
+    "startcaps"
+   ],
+   "flaggedNoCaps": [
+    "numbers"
+   ]
+  },
+  {
+   "id": "E06",
+   "loc": "en-US",
+   "expect": "COND_MISSING",
+   "flagged": [
+    "endpunc",
+    "numbers",
+    "simplecaps",
+    "startcaps"
+   ],
+   "flaggedNoCaps": [
+    "endpunc",
+    "numbers"
+   ]
+  },
+  {
+   "id": "E07",
+   "loc": "vi-VN",
+   "expect": "BTN_LONG",
+   "flagged": [
+    "long",
+    "simplecaps",
+    "startcaps"
+   ],
+   "flaggedNoCaps": [
+    "long"
+   ]
+  },
+  {
+   "id": "E08",
+   "loc": "id-ID",
+   "expect": "NUM_SEP",
+   "flagged": [
+    "numbers",
+    "sentencecount",
+    "simplecaps",
+    "startcaps"
+   ],
+   "flaggedNoCaps": [
+    "numbers",
+    "sentencecount"
+   ]
+  },
+  {
+   "id": "E09",
+   "loc": "en-US",
+   "expect": "NUM_MISMATCH",
+   "flagged": [
+    "numbers",
+    "simplecaps",
+    "startcaps"
+   ],
+   "flaggedNoCaps": [
+    "numbers"
+   ]
+  },
+  {
+   "id": "E10",
+   "loc": "th-TH",
+   "expect": "TH_YEAR",
+   "flagged": [
+    "brackets",
+    "numbers"
+   ],
+   "flaggedNoCaps": [
+    "brackets",
+    "numbers"
+   ]
+  },
+  {
+   "id": "E11",
+   "loc": "vi-VN",
+   "expect": "COND_MISSING",
+   "flagged": [
+    "endpunc",
+    "numbers",
+    "simplecaps",
+    "startcaps"
+   ],
+   "flaggedNoCaps": [
+    "endpunc",
+    "numbers"
+   ]
+  },
+  {
+   "id": "E12",
+   "loc": "en-US",
+   "expect": "COND_MISSING",
+   "flagged": [
+    "endpunc",
+    "simplecaps",
+    "startcaps"
+   ],
+   "flaggedNoCaps": [
+    "endpunc"
+   ]
+  }
+ ],
+ "ms": 362,
+ "status": "实测受限",
+ "pass": true
+}
